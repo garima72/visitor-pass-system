@@ -1,7 +1,9 @@
-//  starts the Express server
+
+// Main file - starts the Express server
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 require('dotenv').config();
 
 const connectDB = require('./config/db');
@@ -25,9 +27,20 @@ app.use('/api/checks', require('./routes/checkRoutes'));
 app.use('/api/dashboard', require('./routes/dashboardRoutes'));
 
 // test route
-app.get('/', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.send('Visitor Pass API is running');
 });
+
+// ---- Deployment: serve the built React app (client/dist) from this server ----
+// Only active after you run "npm run build" inside the client folder.
+const clientBuild = path.join(__dirname, '..', 'client', 'dist');
+if (fs.existsSync(clientBuild)) {
+  app.use(express.static(clientBuild));
+  // any other url (like /appointments) should open the React app
+  app.get('*', function (req, res) {
+    res.sendFile(path.join(clientBuild, 'index.html'));
+  });
+}
 
 // error handler (for multer errors like big file / wrong file type)
 app.use(function (err, req, res, next) {
@@ -39,5 +52,5 @@ const PORT = process.env.PORT || 5000;
 connectDB().then(function () {
   app.listen(PORT, function () {
     console.log('Server running on http://localhost:' + PORT);
-  });
+    });
 });
