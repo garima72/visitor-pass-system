@@ -1,4 +1,3 @@
-
 // Main file - starts the Express server
 const express = require('express');
 const cors = require('cors');
@@ -17,7 +16,7 @@ app.use(express.json());
 // photos are served from the uploads folder
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// routes
+// API routes
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/visitors', require('./routes/visitorRoutes'));
@@ -28,15 +27,16 @@ app.use('/api/dashboard', require('./routes/dashboardRoutes'));
 
 // test route
 app.get('/api/health', (req, res) => {
-  res.send('Visitor Pass API is running');
+  res.send('Visitor Pass API is running (version 2)');
 });
 
-// ---- Deployment: serve the built React app (client/dist) from this server ----
-// Only active after you run "npm run build" inside the client folder.
+// ---- Serve the built React app (client/dist) ----
 const clientBuild = path.join(__dirname, '..', 'client', 'dist');
+console.log('Looking for React build at:', clientBuild, '- found:', fs.existsSync(clientBuild));
+
 if (fs.existsSync(clientBuild)) {
   app.use(express.static(clientBuild));
-  // any other url (like /appointments) should open the React app
+  // any other url (like /appointments) opens the React app
   app.get('*', function (req, res) {
     res.sendFile(path.join(clientBuild, 'index.html'));
   });
@@ -52,5 +52,5 @@ const PORT = process.env.PORT || 5000;
 connectDB().then(function () {
   app.listen(PORT, function () {
     console.log('Server running on http://localhost:' + PORT);
-    });
+  });
 });
