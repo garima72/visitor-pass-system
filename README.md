@@ -172,26 +172,6 @@ Demo pass codes for the scanner: `VP-DEMO000001` (first scan = check-in) and
 | GET | `/api/dashboard/stats` | staff | dashboard numbers |
 | GET | `/api/dashboard/report` | staff | report (filters, `format=csv`) |
 
-## Screenshots
-
-Add your screenshots in a `screenshots/` folder and link them here:
-
-- Login page
-- Dashboard
-- Pre-registration form
-- Appointments (approve / issue pass)
-- Digital pass with QR
-- QR scanner
-- Reports
-
-## Demo video
-
-Add the link of the demo video here: `<video link>`
-
-## Notes
-- Camera access for the QR scanner works on `localhost` or on `https`.
-- Photos are saved in `server/uploads/` (max 2 MB, images only).
-- Dates are compared using the server's local date, so a pass works only on its appointment day.
 
 ## Author
-Your Name - Roll No. - Section
+Garima
